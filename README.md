@@ -28,7 +28,7 @@ The organizing model is:
 
 ```text
 agentic-engineering/
-├── tools/               # Tool assessments (OpenSpec, Superpowers, OpenCode, Claude Code, Codex)
+├── tools/               # Tool assessments (OpenSpec, Superpowers, pstack, OpenCode, Claude Code, Codex)
 ├── decisions/           # Architectural decision records
 ├── patterns/            # Reusable patterns for multi-agent engineering
 ├── compositions/        # How patterns combine into workflows
