@@ -24,6 +24,9 @@ It does not replace the **role layer**: agent definitions with fixed models, too
 - **Model choice moves into the sheet.** The router dispatches each delegate with an explicit model taken from the sheet, and its delegate agent defines no model of its own. Where models are pinned in agent definitions, the sheet becomes a second source of routing truth.
 - **Delegates expect full tool access.** The router avoids subagent types that strip tools, so read-only review and search roles are not used inside its runs. An independent review by a separate role has to be dispatched after the run, not within it.
 - **The setup skill writes instruction files.** It writes the sheet and appends an include line to the project's `CLAUDE.md`. A repository that keeps `CLAUDE.md` as a one-line import needs the sheet written by hand and included from a local, untracked file.
+- **Two escalation ladders.** pstack sends work that keeps failing to its strongest-judgment model, while a role layer usually has its own escalation adviser with a structured request. Running both lets the same failure reach two expensive models by two routes, so one of them owns escalation and the other stays inside its panels.
+- **A parent-model entry needs an unpinned delegate.** An `inherit-parent` or `auto` value in the sheet omits the model on the call, and the delegate agent's own definition then decides. Where the role layer pins that agent, the role runs on the pinned model rather than the parent's, so such values only mean what they say when the delegate defines no model.
+- **Panel order is a routing choice.** Each panel seat runs one model per invocation, so listing the most expensive family in a panel spends it on every run. The cross-judge is the first pool entry from a family other than the parent's, which makes the order of that list decide who judges.
 - **No requirements interview.** pstack can restate goals, sharpen a prompt and reframe a problem in expert vocabulary, but nothing in it interviews the human, round by round, about decisions that are still open.
 
 ### Filling the interview gap with single skills
@@ -42,6 +45,7 @@ The rest of the collection stays out for three reasons. Skills named like pstack
 - **Two routers do not compose.** A session-start mandate is a claim on every task. Running a second one alongside the first produces competing instructions, not a combined workflow, so the choice of workflow layer is per project.
 - **A plugin's model sheet is a routing change.** Installing pstack changes which model runs feature work and review panels. Under evidence-based routing (ADR-0006) that change needs the same comparative evaluation as any other routing change, and a pilot on one project is that evaluation.
 - **Skill collections combine at the skill level.** Copying single self-contained skills avoids duplicate and colliding names. A skill that calls siblings by name or depends on a setup skill does not travel alone.
+- **A plugin update is a routing change only when its routing surface changes.** Diffing the parts that choose models — the sheet grammar, panel defaults, delegate agent definitions and the session hook — before updating shows whether the update needs a new evaluation or only a version bump.
 - **Project-local enablement makes the pilot cheap.** Enabling the new layer and disabling the old one in a single project's local settings leaves every other project unchanged, and rollback is one settings change.
 
-<!-- Pilot outcome pending: record what the comparison with Superpowers showed before pushing. -->
+<!-- Pilot outcome pending: the pilot has not run yet. Record what the comparison with Superpowers showed once it has. -->
