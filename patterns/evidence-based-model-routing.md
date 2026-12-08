@@ -8,7 +8,7 @@ Model routing changes follow a pre-registered incumbent-versus-challenger evalua
 
 1. **Define the role claim.** State the role being evaluated and the behaviors that make a model fit for it. Build fitness, review quality, exploration accuracy, and instruction adherence are separate claims.
 
-2. **Establish capability first.** Pin each provider, model, and reasoning or effort setting. A catalogue listing indicates that a target exists; a successful trivial call proves usability; neither proves role fitness.
+2. **Establish capability first.** Pin each provider, model, and reasoning or effort setting. A catalogue listing indicates that a target exists; a successful trivial call proves usability; neither proves role fitness. A family alias is not a pin: it resolves to whatever version the harness maps it to at call time, so the pin names the version or fixes the alias mapping.
 
 3. **Freeze the protocol before dispatch.** Record candidates, fixtures, prompts, order, repetitions, timeouts, retry policy, budget ceiling, invalid-run handling, and promotion criteria. Hash or otherwise anchor these artifacts so later edits are visible, and apply exclusions and replacements symmetrically.
 
